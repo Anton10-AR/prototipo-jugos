@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block c %}
+<h1>Tablero</h1>
+<div class="card">Pedidos pendientes<b>{{ pedidos_n }}</b>{{ pedidos_b }} botellas</div>
+<div class="card">Stock vigente<b>{{ stock }}</b>botellas</div>
+<div class="card">Faltan por producir<b>{{ faltan }}</b>botellas</div>
+<div class="card">Merma acumulada<b>{{ merma }}</b>{{ '%.1f'|format(pct_merma) }} % de lo producido</div>
+<div class="card">Costo por botella<b>Bs {{ '%.2f'|format(costo) }}</b>Margen Bs {{ '%.2f'|format(margen) }}</div>
+<h2>Lotes por vencer</h2>
+{% if por_vencer %}<table><tr><th>Lote</th><th>Vence</th><th class="num">Stock</th></tr>
+{% for l in por_vencer %}<tr><td>{{ l.codigo }}</td><td class="por">{{ l.fecha_venc }}</td><td class="num">{{ l.stock }}</td></tr>{% endfor %}</table>
+{% else %}<p>No hay lotes por vencer.</p>{% endif %}
+{% endblock %}

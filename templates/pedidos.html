@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block c %}
+<h1>Pedidos</h1>
+<form method="post">
+ <input name="cliente" placeholder="Cliente" required>
+ <input name="cantidad" type="number" min="1" placeholder="Botellas" required>
+ <input name="fecha_entrega" type="date" value="{{ hoy }}" required>
+ <button>Registrar pedido</button>
+</form><br>
+<table><tr><th>N.°</th><th>Cliente</th><th class="num">Botellas</th><th>Entrega</th><th>Estado</th><th></th></tr>
+{% for p in pedidos %}<tr><td>{{ p.id }}</td><td>{{ p.cliente }}</td><td class="num">{{ p.cantidad }}</td>
+<td>{{ p.fecha_entrega }}</td><td>{{ p.estado }}</td>
+<td>{% if p.estado=='pendiente' %}<form class="inline" method="post" action="{{ url_for('entregar',pid=p.id) }}"><button>Entregar</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">Sin pedidos.</td></tr>{% endfor %}</table>
+{% endblock %}

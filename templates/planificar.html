@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block c %}
+<h1>Planificar producción</h1>
+<p>Pedidos pendientes: <b>{{ r.pedidos_b }}</b> botellas · Stock vigente: <b>{{ r.stock }}</b> · Faltan: <b>{{ r.faltan }}</b></p>
+{% if tandas == 0 %}<p class="ok">No hace falta producir ahora.</p>
+{% else %}
+<p>Se necesitan <b>{{ tandas }}</b> tanda(s) de {{ 20 }} botellas = <b>{{ botellas }}</b> botellas
+ (sobran {{ sobrante }}). Tiempo de trabajo: <b>{{ minutos }} min</b> ({{ '%.1f'|format(minutos/60) }} h).
+ Costo estimado de insumos y envases: <b>Bs {{ '%.2f'|format(costo) }}</b>.</p>
+<h2>Lista de compras</h2>
+<table><tr><th>Insumo</th><th>Unidad</th><th class="num">Cantidad</th><th class="num">Costo (Bs)</th></tr>
+{% for n,u,c,k in compras %}<tr><td>{{ n }}</td><td>{{ u }}</td><td class="num">{{ c }}</td><td class="num">{{ '%.2f'|format(k) }}</td></tr>{% endfor %}
+<tr><th colspan="3">Total</th><th class="num">{{ '%.2f'|format(costo) }}</th></tr></table>
+<form method="post" style="margin-top:12px"><button>Crear {{ tandas }} lote(s) hoy</button></form>
+{% endif %}
+<h2>Etapas de una tanda</h2>
+<table><tr><th>Etapa</th><th class="num">Minutos</th></tr>
+{% for e,m in etapas %}<tr><td>{{ e }}</td><td class="num">{{ m }}</td></tr>{% endfor %}</table>
+{% endblock %}

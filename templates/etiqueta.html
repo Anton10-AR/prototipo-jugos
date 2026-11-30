@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Etiqueta {{ l.codigo }}</title>
+<style>
+ body{font-family:Arial,sans-serif} .et{width:7cm;border:2px solid #2e6b3a;border-radius:8px;padding:10px;text-align:center}
+ .et h2{margin:2px;color:#2e6b3a} .big{font-size:20px;font-weight:bold;letter-spacing:1px}
+ .no{font-size:12px;margin-top:14px} @media print{.no{display:none}}
+</style></head><body>
+<div class="et"><h2>Milagro Verde</h2><div>Jugo verde natural prensado en frío · 475 ml</div>
+<hr><div>LOTE</div><div class="big">{{ l.codigo }}</div>
+<div>Elaborado: <b>{{ l.fecha_elab }}</b></div><div>Consumir antes de: <b>{{ l.fecha_venc }}</b></div>
+<div style="font-size:12px;margin-top:6px">Conservar refrigerado (4 °C o menos)</div></div>
+<div class="no"><b>Trazabilidad del lote:</b>
+{% if entregas %}<ul>{% for e in entregas %}<li>{{ e.cliente }}: {{ e.cantidad }} botellas</li>{% endfor %}</ul>
+{% else %}<p>Sin entregas registradas.</p>{% endif %}
+<button onclick="window.print()">Imprimir</button></div>
+</body></html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block c %}
+<h1>Lotes</h1>
+<table><tr><th>Lote</th><th>Elaborado</th><th>Vence</th><th>Estado</th><th class="num">Producidas</th><th class="num">Stock</th><th></th></tr>
+{% for l in lotes|reverse %}<tr><td>{{ l.codigo }}</td><td>{{ l.fecha_elab }}</td><td>{{ l.fecha_venc }}</td>
+<td class="{{ 'vencido' if l.estado=='vencido' else ('por' if l.estado=='por vencer' else '') }}">{{ l.estado }}</td>
+<td class="num">{{ l.botellas }}</td><td class="num">{{ l.stock }}</td>
+<td><a href="{{ url_for('etiqueta',lid=l.id) }}" target="_blank">Etiqueta</a>
+{% if l.stock>0 and l.estado=='vencido' %}
+<form class="inline" method="post" action="{{ url_for('descartar',lid=l.id) }}"><button>Descartar</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">Sin lotes.</td></tr>{% endfor %}</table>
+{% endblock %}

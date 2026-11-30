@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Bases de datos generadas al usar la app
+*.db
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Variables y claves
+.env
+
+# Editores
+.idea/
+.vscode/
